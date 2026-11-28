@@ -98,3 +98,25 @@ test('font license credits both fonts', () => {
   assert.match(license, /Copyright \d{4} The Jost Project Authors/);
   assert.match(license, /Copyright \d{4} The Sofia Sans Project Authors/);
 });
+
+test('cover and favicon show a twelve-sided die', () => {
+  const die = html.match(/<svg class="die"[\s\S]*?<\/svg>/)[0];
+  assert.match(die, />12<\/text>/);
+  assert.doesNotMatch(die, />20<\/text>/);
+  for (const svg of [die, read('favicon.svg')]) assert.match(svg, /data-die="d12"/);
+});
+
+test('link previews show the room map', () => {
+  const meta = Object.fromEntries([...html.matchAll(/<meta property="(og:[a-z:_]+)" content="([^"]*)">/g)].map((m) => [m[1], m[2]]));
+  assert.equal(meta['og:type'], 'website');
+  assert.equal(meta['og:url'], 'https://www.gpvsolutions.org/');
+  assert.equal(meta['og:title'], 'GPV Solutions');
+  assert.ok(meta['og:description']);
+  assert.equal(meta['og:image'], 'https://www.gpvsolutions.org/images/map-preview.png');
+  assert.ok(meta['og:image:alt']);
+  const png = readFileSync(new URL('../public/images/map-preview.png', import.meta.url));
+  assert.equal(png.toString('ascii', 1, 4), 'PNG');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  assert.deepEqual([meta['og:image:width'], meta['og:image:height']], ['1200', '630']);
+  assert.ok(png.length < 600_000, `${png.length} bytes`);
+});

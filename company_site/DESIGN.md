@@ -247,7 +247,7 @@ Border weight carries hierarchy:
 
 Doubled frames add a second 1px line offset outside the border: 4px on the cover, 3px around a read-aloud box.
 
-Drawings are inline SVG line work with round joins and caps, stroked in wall blue (3.5 units on the map, 4 in handout art, 2 in the legend). The one emblem is a twenty-sided die in white line, drawn on the cover and as the favicon. Chevrons are two borders of a small square rotated 45 degrees.
+Drawings are inline SVG line work with round joins and caps, stroked in wall blue (3.5 units on the map, 4 in handout art, 2 in the legend). The one emblem is a twelve-sided die in white line, drawn on the cover and as the favicon. Chevrons are two borders of a small square rotated 45 degrees.
 
 ## Components
 
@@ -287,6 +287,9 @@ A white square panel with a 5px wall-blue frame on the stone band. It is the one
 
 ### Cover and Closing Bands
 Vermilion bookends. The cover holds the die, the name and the blurb inside the doubled paper frame. The closing band centers one condensed line, the return link and the copyright.
+
+### Link Preview
+`public/images/map-preview.png` (1200 by 630) is the room map centered on map stone with larger labels, used as the Open Graph image. Render it again whenever the map changes.
 
 ### Off the Map
 The not-found page: a stone field holding a single white room with a 6px frame, centered, with a heading, a sentence and the primary button.
