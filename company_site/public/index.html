@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPV Solutions: software for shops, schools and families</title>
+  <meta name="description" content="GPV Solutions builds CNC Backup, ticketing for theatre and dance schools, Hot Seat for Kids, Practice 911 and a couple of personal projects. Find and open each one here.">
+  <link rel="canonical" href="https://www.gpvsolutions.org/">
+  <meta name="theme-color" content="#b8321c">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/sofia-xc-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!--
+THESIS: The company page is a tabletop adventure module: a keyed blue map is the navigation. It refuses the headline-plus-product-cards software page.
+OWN-WORLD: Vermilion module cover with an inset white rule, flat blue map stone, white gridded rooms with ink symbols, torch-yellow lit rooms, blue-tinted read-aloud boxes, condensed heavy headings over geometric book text.
+STORY: A visitor sees six numbered rooms, one per product, reads who each is for, and opens the one they need.
+FIRST VIEWPORT: Cover band with a very large GPV SOLUTIONS; below it the map filling the left three fifths and the room key at right, every product openable from there.
+FORM: Adventure module, pinned by the owner from three tabletop mockups (supersedes roll 4a9777dc, grounded candidate 5).
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+<a class="skip" href="#rooms">Skip to the room descriptions</a>
+
+<header class="cover">
+  <div class="cover-frame">
+    <svg class="die" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <path d="M50 4 90 27v46L50 96 10 73V27z"/>
+      <path d="M50 22 76 67H24zM50 4v18M90 27 50 22 10 27M10 27l14 40-14 6M90 27 76 67l14 6M24 67l26 29 26-29"/>
+      <text x="50" y="59" text-anchor="middle">20</text>
+    </svg>
+    <h1>GPV Solutions</h1>
+    <div class="cover-blurb">
+      <p class="cover-sub">An adventure in six rooms</p>
+      <p>We build software for machine shops, theatre and dance schools, and families, plus a couple of things for ourselves. Pick a door.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <nav class="atlas" aria-label="Products">
+    <figure class="map">
+      <svg viewBox="0 0 720 624" role="group" aria-label="Map of six rooms, one for each product. Choose a room to read about it.">
+        <defs>
+          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" class="gridline"/></pattern>
+        </defs>
+        <rect class="stone" width="720" height="624"/>
+        <g class="walls">
+          <path d="M48 72h240v168H48zM384 48h288v192H384zM72 336h192v168H72zM336 312h144v144H336zM552 312h120v168H552zM336 504h336v96H336z"/>
+          <path d="M0 144h48v48H0zM288 144h96v48h-96zM144 240h48v96h-48zM264 384h72v48h-72zM480 360h72v48h-72zM384 456h48v48h-48z"/>
+        </g>
+        <g class="halls">
+          <path d="M0 144h50v48H0zM286 144h100v48H286zM144 238h48v100h-48zM262 384h76v48h-76zM478 360h76v48h-76zM384 454h48v52h-48z"/>
+        </g>
+        <path class="stairs" d="M8 148v40M18 151v34M28 154v28M38 157v22"/>
+        <g class="doors">
+          <path d="M328 153h16v30h-16zM153 280h30v16h-30zM292 393h16v30h-16z"/>
+        </g>
+        <g class="secrets">
+          <path d="M516 360v48M384 480h48"/>
+          <text x="516" y="393">S</text><text x="408" y="489">S</text>
+        </g>
+
+        <a class="room-link" id="m-cnc-backup" href="#cnc-backup" aria-label="Room 1: CNC Backup">
+          <path class="floor" d="M48 72h240v168H48z"/><path class="tiles" d="M48 72h240v168H48z"/>
+          <g class="symbol" transform="translate(168 158)"><circle r="30"/><circle r="11"/><path d="M0-30v-9M0 30v9M-30 0h-9M30 0h9M-21-21l-6-6M21 21l6 6M-21 21l-6 6M21-21l6-6"/><path d="M52-14h26v30H52zM58-14v-12h14v12"/></g>
+          <circle class="pin" cx="82" cy="106" r="21"/><text class="pin-num" x="82" y="115">1</text>
+          <text class="label" x="168" y="226">CNC Backup</text>
+        </a>
+        <a class="room-link" id="m-tickets" href="#tickets" aria-label="Room 2: Tickets">
+          <path class="floor" d="M384 48h288v192H384z"/><path class="tiles" d="M384 48h288v192H384z"/>
+          <g class="symbol" transform="translate(528 92)"><path d="M-66 0h132v20H-66z"/><g class="seats"><path d="M-62 46h124M-74 68h148M-86 90h172"/></g></g>
+          <circle class="pin" cx="418" cy="82" r="21"/><text class="pin-num" x="418" y="91">2</text>
+          <text class="label" x="528" y="226">Tickets</text>
+        </a>
+        <a class="room-link" id="m-hot-seat" href="#hot-seat" aria-label="Room 3: Hot Seat for Kids">
+          <path class="floor" d="M72 336h192v168H72z"/><path class="tiles" d="M72 336h192v168H72z"/>
+          <g class="symbol" transform="translate(168 416)"><circle r="26"/><circle cx="0" cy="-43" r="9"/><circle cx="41" cy="-13" r="9"/><circle cx="25" cy="35" r="9"/><circle cx="-25" cy="35" r="9"/><circle cx="-41" cy="-13" r="9"/></g>
+          <circle class="pin" cx="104" cy="368" r="21"/><text class="pin-num" x="104" y="377">3</text>
+          <text class="label" x="168" y="492">Hot Seat</text>
+        </a>
+        <a class="room-link" id="m-practice-911" href="#practice-911" aria-label="Room 4: Practice 911">
+          <path class="floor" d="M336 312h144v144H336z"/><path class="tiles" d="M336 312h144v144H336z"/>
+          <path class="symbol" style="stroke-width:4.8" transform="translate(412 386) scale(.72)" d="M-22-26q10-6 15 3l6 15-10 7q7 17 23 24l7-10 15 7q7 7 0 18-10 13-28 4Q-18 29-31-8q-4-12 9-18z"/>
+          <circle class="pin" cx="364" cy="340" r="19"/><text class="pin-num" x="364" y="349">4</text>
+          <text class="label" x="408" y="443">Practice 911</text>
+        </a>
+        <a class="room-link" id="m-ski-ability" href="#ski-ability" aria-label="Room 5: Ski-Ability, behind a secret door">
+          <path class="floor" d="M552 312h120v168H552z"/><path class="tiles" d="M552 312h120v168H552z"/>
+          <path class="symbol" transform="translate(612 406)" d="M-44 26-10-30 6-6 18-22 44 26zM-20-13l10 6 7-8"/>
+          <circle class="pin" cx="582" cy="342" r="19"/><text class="pin-num" x="582" y="351">5</text>
+          <text class="label" x="612" y="466">Ski-Ability</text>
+        </a>
+        <a class="room-link" id="m-lancer" href="#lancer" aria-label="Room 6: Lancer comic, behind a secret door">
+          <path class="floor" d="M336 504h336v96H336z"/><path class="tiles" d="M336 504h336v96H336z"/>
+          <path class="symbol" transform="translate(630 552)" d="M-13-20h26l9 13-6 9H-16l-6-9zM-8-8H8M-12 2-18 22h10l3-16M12 2l6 20H8L5 6"/>
+          <circle class="pin" cx="466" cy="552" r="19"/><text class="pin-num" x="466" y="561">6</text>
+          <text class="label" x="548" y="559">Lancer</text>
+        </a>
+
+        <g class="compass" transform="translate(316 66)"><path d="M0-30 13 8 0 0-13 8z"/><text y="30">N</text></g>
+      </svg>
+      <figcaption class="legend">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5v14M7 7v10M12 9v6M17 11v2"/></svg>Entrance</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v18H8z"/></svg>Door</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle">S</text></svg>Secret door: personal project</span>
+      </figcaption>
+    </figure>
+
+    <div class="key">
+      <h2>Room key</h2>
+      <ol>
+        <li class="k-cnc-backup"><a class="key-room" href="#cnc-backup"><b>1</b><span><strong>CNC Backup</strong>Backs up CNC controller files to the cloud, even offline</span></a><a class="key-go" href="https://cncbackup.gpvsolutions.org" aria-label="Enter CNC Backup">Enter</a></li>
+        <li class="k-tickets"><a class="key-room" href="#tickets"><b>2</b><span><strong>Tickets</strong>Reserved-seat tickets for theatre and dance schools</span></a><a class="key-go" href="https://tickets.gpvsolutions.org" aria-label="Enter Tickets">Enter</a></li>
+        <li class="k-hot-seat"><a class="key-room" href="#hot-seat"><b>3</b><span><strong>Hot Seat for Kids</strong>Free pass-and-play games for friends and family</span></a><a class="key-go" href="https://apps.apple.com/us/app/hot-seat-for-kids/id6800447666" aria-label="Enter Hot Seat for Kids on the App Store">Enter</a></li>
+        <li class="k-practice-911"><a class="key-room" href="#practice-911"><b>4</b><span><strong>Practice 911</strong>Young children practise calling 911</span></a><a class="key-go" href="https://911.gpvsolutions.org" aria-label="Enter Practice 911">Enter</a></li>
+        <li class="k-ski-ability"><a class="key-room" href="#ski-ability"><b>5</b><span><strong>Ski-Ability</strong>Ranks ten New Hampshire and Vermont ski mountains. Personal project</span></a><a class="key-go" href="https://ski.gpvsolutions.org" aria-label="Enter Ski-Ability">Enter</a></li>
+        <li class="k-lancer"><a class="key-room" href="#lancer"><b>6</b><span><strong>Lancer comic</strong>Our campaign as an AI-generated comic. Unofficial personal project</span></a><a class="key-go" href="https://lancer.gpvsolutions.org" aria-label="Enter the Lancer comic">Enter</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <div id="rooms">
+    <section class="wing" aria-labelledby="work-h">
+      <h2 id="work-h">For shops and schools</h2>
+
+      <article class="room room--great" data-product="cnc-backup" id="cnc-backup">
+        <div class="room-text">
+          <h3><b>1</b>CNC Backup</h3>
+          <p class="read-aloud">Pull the USB stick from the controller, plug it into your iPad or iPhone, and tap once. Your machine’s programs and parameters are copied to SharePoint, Google Drive or Dropbox. No signal on the shop floor? The files wait and upload when you are back online, so backups work offline.</p>
+          <dl class="stats">
+            <div><dt>Built for</dt><dd>Machine shops</dd></div>
+            <div><dt>Runs on</dt><dd>iPad and iPhone</dd></div>
+            <div><dt>Cost</dt><dd>Subscription</dd></div>
+          </dl>
+          <a class="go" href="https://cncbackup.gpvsolutions.org">Visit CNC Backup</a>
+        </div>
+        <figure class="handout handout--phone">
+          <img src="/images/cnc-upload.webp" width="520" height="694" alt="CNC Backup on an iPhone, uploading a Fanuc backup to the cloud, 25 of 32 files done">
+          <figcaption>A backup on its way to the cloud</figcaption>
+        </figure>
+      </article>
+
+      <article class="room room--great" data-product="tickets" id="tickets">
+        <div class="room-text">
+          <h3><b>2</b>Tickets</h3>
+          <p class="read-aloud">Families pick their exact reserved seats for the show and pay online. Local theatre and dance schools run the box office, and check tickets in at the door by scanning a QR code.</p>
+          <dl class="stats">
+            <div><dt>Built for</dt><dd>Theatre and dance schools</dd></div>
+            <div><dt>Runs on</dt><dd>The web, with a door scanner</dd></div>
+            <div><dt>The link opens</dt><dd>A demo box office</dd></div>
+          </dl>
+          <a class="go" href="https://tickets.gpvsolutions.org">Open Tickets</a>
+        </div>
+        <figure class="handout handout--art">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Drawing of a stage with curved rows of seats, two of them picked">
+            <path class="line fill-wash" d="M70 24h260v54q-130 30-260 0z"/>
+            <path class="line" d="M70 24q34 30 4 54M330 24q-34 30-4 54"/>
+            <g class="seat-rows">
+              <path d="M92 128q108 30 216 0"/><path d="M72 170q128 38 256 0"/><path d="M52 212q148 46 296 0"/><path d="M34 252q166 56 332 0"/>
+            </g>
+            <circle class="picked" cx="200" cy="189" r="12"/><circle class="picked" cx="232" cy="187" r="12"/>
+          </svg>
+          <figcaption>Two seats, chosen</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="wing wing--pair" aria-labelledby="family-h">
+      <h2 id="family-h">For families</h2>
+
+      <article class="room" data-product="hot-seat" id="hot-seat">
+        <div class="room-text">
+          <h3><b>3</b>Hot Seat for Kids</h3>
+          <p class="read-aloud">One device, passed around the room. Take turns in a set of quick games for friends and family. Once downloaded, it needs no internet connection.</p>
+          <dl class="stats">
+            <div><dt>Built for</dt><dd>Friends and family, rated 4+</dd></div>
+            <div><dt>Runs on</dt><dd>iPad and iPhone</dd></div>
+            <div><dt>Cost</dt><dd>Free</dd></div>
+          </dl>
+          <a class="go" href="https://apps.apple.com/us/app/hot-seat-for-kids/id6800447666">Get it on the App Store</a>
+        </div>
+        <figure class="handout handout--phone">
+          <img src="/images/hot-seat-categories.webp" width="520" height="867" loading="lazy" alt="Hot Seat’s category picker, with tiles including Family Members, 90s Cartoons, Dog Breeds and Famous Actors">
+          <figcaption>Picking a category</figcaption>
+        </figure>
+      </article>
+
+      <article class="room" data-product="practice-911" id="practice-911">
+        <div class="room-text">
+          <h3><b>4</b>Practice 911</h3>
+          <p class="read-aloud">A pretend phone where young children practise calling 911. They unlock it, dial, and answer a pretend operator by talking or tapping pictures. No real call is ever made.</p>
+          <dl class="stats">
+            <div><dt>Built for</dt><dd>Young children and their grown-ups</dd></div>
+            <div><dt>Runs on</dt><dd>The web; add it to your Home Screen</dd></div>
+          </dl>
+          <a class="go" href="https://911.gpvsolutions.org">Open Practice 911</a>
+        </div>
+        <figure class="handout handout--phone">
+          <img src="/images/practice-911.webp" width="520" height="832" loading="lazy" alt="Practice 911’s welcome screen explaining how to start a practice call">
+          <figcaption>Before the first practice call</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="wing wing--secret" aria-labelledby="secret-h">
+      <div class="wing-intro">
+        <h2 id="secret-h">Behind the secret doors</h2>
+        <p>Two things we made for ourselves and our game table.</p>
+      </div>
+
+      <article class="room" data-product="ski-ability" id="ski-ability">
+        <div class="room-text">
+          <h3><b>5</b>Ski-Ability</h3>
+          <p class="read-aloud">Which mountain today? Ski-Ability ranks ten mountains in northern New Hampshire and Vermont, turning resort snow reports and weather into one score out of 100, and shows the reasons behind it.</p>
+          <dl class="stats">
+            <div><dt>Kind</dt><dd>Personal project</dd></div>
+            <div><dt>Runs on</dt><dd>The web</dd></div>
+          </dl>
+          <a class="go" href="https://ski.gpvsolutions.org">Open Ski-Ability</a>
+        </div>
+        <figure class="handout handout--panel">
+          <img src="/images/ski-scoring.webp" width="800" height="600" loading="lazy" alt="Ski-Ability’s scoring page, explaining the score from 0 to 100 and the letter grades, starting with A">
+          <figcaption>How a mountain earns its grade</figcaption>
+        </figure>
+      </article>
+
+      <article class="room" data-product="lancer" id="lancer">
+        <div class="room-text">
+          <h3><b>6</b>Lancer comic</h3>
+          <p class="read-aloud">An AI-generated comic that retells our Lancer tabletop campaign: pilots, giant mechs, and a great many things exploding.</p>
+          <dl class="stats">
+            <div><dt>Kind</dt><dd>Unofficial personal project</dd></div>
+            <div><dt>Runs on</dt><dd>The web</dd></div>
+          </dl>
+          <p class="note">Lancer is a tabletop RPG published by Massif Press. This fan comic is not affiliated with them.</p>
+          <a class="go" href="https://lancer.gpvsolutions.org">Read the comic</a>
+        </div>
+        <figure class="handout handout--panel">
+          <img src="/images/lancer-panel.webp" width="900" height="672" loading="lazy" alt="Comic panel: a red mech drives a glowing blue blade into a green enemy mech">
+          <figcaption>From the Lancer comic</figcaption>
+        </figure>
+      </article>
+    </section>
+  </div>
+</main>
+
+<footer class="end">
+  <p class="end-line">Here ends the adventure.</p>
+  <a href="#top">Back to the map</a>
+  <p>© 2026 GPV Solutions LLC</p>
+</footer>
+</body>
+</html>

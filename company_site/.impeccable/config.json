@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public/site.css"
+        ],
+        "createdAt": "2026-11-28T22:37:45.852Z",
+        "reason": "User confirmed: divider between the number tile and text inside a fully framed room key row"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "public/site.css"
+        ],
+        "createdAt": "2026-11-28T22:37:45.956Z",
+        "reason": "User confirmed: room key number tiles repeat the dungeon map grid"
+      }
+    ]
+  }
+}
