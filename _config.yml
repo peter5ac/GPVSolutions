@@ -1,4 +1,0 @@
-# GitHub Pages publishes this repo root as cncbackup.gpvsolutions.org.
-# company_site/ is a separate Cloudflare Worker and must not be served from here.
-exclude:
-  - company_site

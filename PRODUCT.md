@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Existing codebase: static HTML pages (index.html, support.html, privacy.html) with inline CSS and a small contact.js; hosted under a custom domain (CNAME).
+Static HTML pages (index.html, support.html, privacy.html), site.css and a small contact.js in `cncbackup_site/public/`, served at cncbackup.gpvsolutions.org by the `cncbackup-site` Cloudflare Worker (`npm run deploy` in `cncbackup_site/`).
 
 ## Users
 
